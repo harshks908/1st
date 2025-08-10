@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOTWHEELS - Unleash the Speed!</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ef4444; /* Hot Wheels Red */
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #dc2626;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- Navigation Bar -->
+    <header class="bg-white shadow-md py-4 px-6 fixed w-full z-10 top-0">
+        <nav class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <!-- Hot Wheels inspired logo text -->
+                <a href="#" class="text-4xl font-extrabold text-red-600 tracking-tight transform rotate-[-5deg] hover:scale-105 transition-transform duration-300">
+                    HOTWHEELS
+                </a>
+                <span class="text-gray-400 text-xl font-light">| Unleash the Speed</span>
+            </div>
+            <ul class="flex space-x-6">
+                <li><a href="#home" class="text-gray-700 hover:text-red-600 font-semibold transition-colors duration-200">Home</a></li>
+                <li><a href="#products" class="text-gray-700 hover:text-red-600 font-semibold transition-colors duration-200">Products</a></li>
+                <li><a href="#about" class="text-gray-700 hover:text-red-600 font-semibold transition-colors duration-200">About Us</a></li>
+                <li><a href="#contact" class="text-gray-700 hover:text-red-600 font-semibold transition-colors duration-200">Contact</a></li>
+                <li><button id="cartButton" class="relative text-gray-700 hover:text-red-600 font-semibold transition-colors duration-200">
+                    Cart
+                    <span id="cartCount" class="absolute -top-2 -right-2 bg-red-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center hidden">0</span>
+                </button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative bg-gradient-to-r from-red-600 to-yellow-500 h-screen flex items-center justify-center text-white text-center pt-16 md:pt-0">
+        <div class="absolute inset-0 bg-cover bg-center opacity-20" style="background-image: url('https://placehold.co/1920x1080/000000/FFFFFF/png?text=Toy+Cars+Background');"></div>
+        <div class="relative z-0 p-8 rounded-xl bg-black bg-opacity-40 max-w-4xl mx-auto shadow-2xl">
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 animate-pulse">
+                Feel The Rush!
+            </h1>
+            <p class="text-lg md:text-xl mb-8 leading-relaxed">
+                Dive into the world of miniature marvels. Collect, race, and create your own epic adventures with the coolest cars on the planet!
+            </p>
+            <a href="#products" class="inline-block bg-white text-red-600 font-bold py-4 px-8 rounded-full shadow-lg hover:bg-gray-200 transform hover:scale-105 transition-all duration-300">
+                Explore Our Collection
+            </a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-16 bg-gray-100 px-6">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-900">Our Hottest Wheels!</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+
+                <!-- Product Card 1 -->
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 overflow-hidden flex flex-col product-card">
+                    <img src="https://placehold.co/400x300/F26B21/FFFFFF?text=Race+Car" alt="Red Race Car" class="w-full h-48 object-cover rounded-t-xl">
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2 text-gray-900">Lightning Racer</h3>
+                            <p class="text-gray-600 text-sm mb-4">Experience lightning speed with this aerodynamic beauty. Perfect for track day!</p>
+                        </div>
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="text-2xl font-extrabold text-red-600">$9.99</span>
+                            <button class="add-to-cart-btn bg-red-600 text-white px-5 py-2 rounded-full font-semibold hover:bg-red-700 transition-colors duration-200 shadow-md transform hover:scale-105" data-name="Lightning Racer" data-price="9.99">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 2 -->
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 overflow-hidden flex flex-col product-card">
+                    <img src="https://placehold.co/400x300/0A4B8A/FFFFFF?text=Muscle+Car" alt="Blue Muscle Car" class="w-full h-48 object-cover rounded-t-xl">
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2 text-gray-900">Titan Muscle</h3>
+                            <p class="text-gray-600 text-sm mb-4">Unleash raw power with this classic American muscle car. Built for performance.</p>
+                        </div>
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="text-2xl font-extrabold text-red-600">$12.49</span>
+                            <button class="add-to-cart-btn bg-red-600 text-white px-5 py-2 rounded-full font-semibold hover:bg-red-700 transition-colors duration-200 shadow-md transform hover:scale-105" data-name="Titan Muscle" data-price="12.49">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 3 -->
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 overflow-hidden flex flex-col product-card">
+                    <img src="https://placehold.co/400x300/4CAF50/FFFFFF?text=Off-Road+Vehicle" alt="Green Off-Road Vehicle" class="w-full h-48 object-cover rounded-t-xl">
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2 text-gray-900">Jungle Explorer</h3>
+                            <p class="text-gray-600 text-sm mb-4">Conquer any terrain with this rugged off-road machine. Adventure awaits!</p>
+                        </div>
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="text-2xl font-extrabold text-red-600">$11.99</span>
+                            <button class="add-to-cart-btn bg-red-600 text-white px-5 py-2 rounded-full font-semibold hover:bg-red-700 transition-colors duration-200 shadow-md transform hover:scale-105" data-name="Jungle Explorer" data-price="11.99">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 4 -->
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 overflow-hidden flex flex-col product-card">
+                    <img src="https://placehold.co/400x300/9C27B0/FFFFFF?text=Concept+Car" alt="Purple Concept Car" class="w-full h-48 object-cover rounded-t-xl">
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2 text-gray-900">Future Cruiser</h3>
+                            <p class="text-gray-600 text-sm mb-4">A glimpse into tomorrow's automotive design. Sleek, innovative, and stylish.</p>
+                        </div>
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="text-2xl font-extrabold text-red-600">$14.99</span>
+                            <button class="add-to-cart-btn bg-red-600 text-white px-5 py-2 rounded-full font-semibold hover:bg-red-700 transition-colors duration-200 shadow-md transform hover:scale-105" data-name="Future Cruiser" data-price="14.99">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 5 -->
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 overflow-hidden flex flex-col product-card">
+                    <img src="https://placehold.co/400x300/FFC107/FFFFFF?text=Classic+Car" alt="Yellow Classic Car" class="w-full h-48 object-cover rounded-t-xl">
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2 text-gray-900">Vintage Roadster</h3>
+                            <p class="text-gray-600 text-sm mb-4">A timeless classic, bringing back the golden era of automotive design.</p>
+                        </div>
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="text-2xl font-extrabold text-red-600">$10.99</span>
+                            <button class="add-to-cart-btn bg-red-600 text-white px-5 py-2 rounded-full font-semibold hover:bg-red-700 transition-colors duration-200 shadow-md transform hover:scale-105" data-name="Vintage Roadster" data-price="10.99">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 6 -->
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 overflow-hidden flex flex-col product-card">
+                    <img src="https://placehold.co/400x300/795548/FFFFFF?text=Monster+Truck" alt="Brown Monster Truck" class="w-full h-48 object-cover rounded-t-xl">
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2 text-gray-900">Mega Monster</h3>
+                            <p class="text-gray-600 text-sm mb-4">Crush the competition with this powerful and imposing monster truck!</p>
+                        </div>
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="text-2xl font-extrabold text-red-600">$15.99</span>
+                            <button class="add-to-cart-btn bg-red-600 text-white px-5 py-2 rounded-full font-semibold hover:bg-red-700 transition-colors duration-200 shadow-md transform hover:scale-105" data-name="Mega Monster" data-price="15.99">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-16 bg-white px-6">
+        <div class="container mx-auto max-w-4xl text-center">
+            <h2 class="text-4xl font-bold mb-8 text-gray-900">About HOTWHEELS</h2>
+            <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                For decades, <strong>HOTWHEELS</strong> has been synonymous with speed, innovation, and pure automotive excitement. We're passionate about bringing the thrill of racing and collecting to fans of all ages, offering a diverse range of die-cast vehicles that ignite imagination and fuel adventure.
+            </p>
+            <p class="text-lg text-gray-700 leading-relaxed">
+                Our commitment is to quality, authenticity, and endless fun. Each car is crafted with precision, designed to deliver exhilarating performance on tracks and captivating display in collections. Join the millions of enthusiasts worldwide who choose HOTWHEELS to
+                <strong class="text-red-600">Unleash the Speed!</strong>
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-gray-200 px-6">
+        <div class="container mx-auto max-w-2xl">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-900">Get in Touch!</h2>
+            <form class="bg-white p-8 rounded-xl shadow-lg">
+                <div class="mb-6">
+                    <label for="name" class="block text-gray-700 text-sm font-bold mb-2">Name:</label>
+                    <input type="text" id="name" name="name" class="shadow appearance-none border rounded-lg w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent" placeholder="Your Name">
+                </div>
+                <div class="mb-6">
+                    <label for="email" class="block text-gray-700 text-sm font-bold mb-2">Email:</label>
+                    <input type="email" id="email" name="email" class="shadow appearance-none border rounded-lg w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent" placeholder="your@email.com">
+                </div>
+                <div class="mb-8">
+                    <label for="message" class="block text-gray-700 text-sm font-bold mb-2">Message:</label>
+                    <textarea id="message" name="message" rows="6" class="shadow appearance-none border rounded-lg w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent" placeholder="Your message..."></textarea>
+                </div>
+                <div class="text-center">
+                    <button type="submit" class="bg-red-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-red-700 transition-colors duration-200 shadow-md transform hover:scale-105">
+                        Send Message
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8 px-6">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+            <p class="mb-4 md:mb-0">&copy; 2025 HOTWHEELS. All rights reserved.</p>
+            <div class="flex space-x-6">
+                <a href="#" class="text-gray-400 hover:text-white transition-colors duration-200">Privacy Policy</a>
+                <a href="#" class="text-gray-400 hover:text-white transition-colors duration-200">Terms of Service</a>
+                <a href="#" class="text-gray-400 hover:text-white transition-colors duration-200">FAQ</a>
+            </div>
+            <div class="flex space-x-4 mt-4 md:mt-0">
+                <!-- Social Media Icons (placeholders) -->
+                <a href="#" class="text-gray-400 hover:text-red-600 transition-colors duration-200">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.29 20.71C8.7 21.1 9.21 21.3 9.71 21.3C10.21 21.3 10.72 21.1 11.13 20.71L12 19.83L12.87 20.71C13.28 21.1 13.79 21.3 14.29 21.3C14.79 21.3 15.3 21.1 15.71 20.71C16.12 20.3 16.32 19.79 16.32 19.29C16.32 18.79 16.12 18.28 15.71 17.87L12 14.18L8.29 17.87C7.88 18.28 7.68 18.79 7.68 19.29C7.68 19.79 7.88 20.3 8.29 20.71ZM12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z"/></svg>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-red-600 transition-colors duration-200">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.636 7.636a.75.75 0 011.06 1.06l-6.5 6.5a.75.75 0 01-1.06 0l-3.5-3.5a.75.75 0 111.06-1.06L13.5 13.5l5.06-5.06a.75.75 0 011.076-.004Z"/></svg>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-red-600 transition-colors duration-200">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z"/></svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal (hidden by default) -->
+    <div id="cartModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-20">
+        <div class="bg-white p-8 rounded-xl shadow-2xl w-11/12 md:w-1/2 lg:w-1/3">
+            <h3 class="text-2xl font-bold mb-6 text-gray-900 border-b pb-4">Your Shopping Cart</h3>
+            <div id="cartItems" class="max-h-60 overflow-y-auto mb-6 pr-2">
+                <!-- Cart items will be dynamically added here -->
+                <p class="text-gray-600 text-center" id="emptyCartMessage">Your cart is empty.</p>
+            </div>
+            <div class="flex justify-between items-center text-xl font-bold text-gray-900 border-t pt-4">
+                <span>Total:</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <div class="flex justify-end space-x-4 mt-8">
+                <button id="closeCartBtn" class="bg-gray-300 text-gray-800 px-6 py-3 rounded-full font-semibold hover:bg-gray-400 transition-colors duration-200">Close</button>
+                <button class="bg-red-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-red-700 transition-colors duration-200">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const cartButton = document.getElementById('cartButton');
+        const cartCountSpan = document.getElementById('cartCount');
+        const cartModal = document.getElementById('cartModal');
+        const closeCartBtn = document.getElementById('closeCartBtn');
+        const cartItemsContainer = document.getElementById('cartItems');
+        const cartTotalSpan = document.getElementById('cartTotal');
+        const emptyCartMessage = document.getElementById('emptyCartMessage');
+        const addToCartButtons = document.querySelectorAll('.add-to-cart-btn');
+
+        let cart = [];
+
+        // Function to update cart display
+        function updateCartDisplay() {
+            cartItemsContainer.innerHTML = ''; // Clear existing items
+            let total = 0;
+
+            if (cart.length === 0) {
+                emptyCartMessage.classList.remove('hidden');
+                cartCountSpan.classList.add('hidden');
+            } else {
+                emptyCartMessage.classList.add('hidden');
+                cartCountSpan.classList.remove('hidden');
+                cartCountSpan.textContent = cart.length;
+
+                cart.forEach((item, index) => {
+                    const itemDiv = document.createElement('div');
+                    itemDiv.classList.add('flex', 'justify-between', 'items-center', 'mb-3', 'py-2', 'border-b', 'last:border-b-0');
+                    itemDiv.innerHTML = `
+                        <span class="text-gray-800 font-medium">${item.name}</span>
+                        <div class="flex items-center space-x-4">
+                            <span class="text-gray-600">${item.quantity} x $${item.price.toFixed(2)}</span>
+                            <span class="font-semibold text-gray-900">$${(item.quantity * item.price).toFixed(2)}</span>
+                            <button class="remove-from-cart-btn text-red-500 hover:text-red-700 transition-colors duration-200 text-lg" data-index="${index}">&times;</button>
+                        </div>
+                    `;
+                    cartItemsContainer.appendChild(itemDiv);
+                    total += item.quantity * item.price;
+                });
+            }
+            cartTotalSpan.textContent = `$${total.toFixed(2)}`;
+        }
+
+        // Add to cart functionality
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', (event) => {
+                const productName = event.target.dataset.name;
+                const productPrice = parseFloat(event.target.dataset.price);
+
+                const existingItem = cart.find(item => item.name === productName);
+
+                if (existingItem) {
+                    existingItem.quantity++;
+                } else {
+                    cart.push({ name: productName, price: productPrice, quantity: 1 });
+                }
+
+                updateCartDisplay();
+                // Optional: show a small confirmation message or animation
+                const originalText = button.textContent;
+                button.textContent = 'Added!';
+                button.classList.add('bg-green-500', 'hover:bg-green-600');
+                button.classList.remove('bg-red-600', 'hover:bg-red-700');
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.classList.remove('bg-green-500', 'hover:bg-green-600');
+                    button.classList.add('bg-red-600', 'hover:bg-red-700');
+                }, 1000);
+            });
+        });
+
+        // Remove from cart functionality (delegated to parent)
+        cartItemsContainer.addEventListener('click', (event) => {
+            if (event.target.classList.contains('remove-from-cart-btn')) {
+                const indexToRemove = parseInt(event.target.dataset.index);
+                if (cart[indexToRemove].quantity > 1) {
+                    cart[indexToRemove].quantity--;
+                } else {
+                    cart.splice(indexToRemove, 1);
+                }
+                updateCartDisplay();
+            }
+        });
+
+        // Open/Close Cart Modal
+        cartButton.addEventListener('click', () => {
+            cartModal.classList.remove('hidden');
+        });
+
+        closeCartBtn.addEventListener('click', () => {
+            cartModal.classList.add('hidden');
+        });
+
+        // Close modal when clicking outside
+        cartModal.addEventListener('click', (event) => {
+            if (event.target === cartModal) {
+                cartModal.classList.add('hidden');
+            }
+        });
+
+        // Initial cart display update
+        updateCartDisplay();
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
